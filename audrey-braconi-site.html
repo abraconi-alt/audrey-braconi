@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Audrey Braconi — Perspectives on Technology, Leadership & Trust</title>
+<meta name="description" content="Audrey Braconi is a global technology executive writing on digital transformation, cybersecurity, and leadership in regulated industries." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Inter:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1c1a;
+    --ink-soft: #2d2f2c;
+    --ink-mute: #6b6b63;
+    --paper: #f2ecdf;
+    --paper-deep: #e8e0cd;
+    --paper-soft: #ebe3d1;
+    --rule: rgba(26, 28, 26, 0.14);
+    --rule-strong: rgba(26, 28, 26, 0.32);
+    --accent: #b8631f;
+    --accent-deep: #8f4a14;
+    --accent-soft: #d4874a;
+
+    --f-display: "Crimson Text", "Times New Roman", serif;
+    --f-body: "Inter", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+    --max: 1360px;
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--f-body);
+    font-size: 18px;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(0,0,0,0.03) 1px, transparent 1px),
+      radial-gradient(circle at 80% 60%, rgba(0,0,0,0.025) 1px, transparent 1px),
+      radial-gradient(circle at 50% 80%, rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 3px 3px, 5px 5px, 7px 7px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Typography helpers ---------- */
+  .label {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+
+  .label-accent { color: var(--accent); }
+
+  .label-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .label-rule::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--f-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  em, .italic { font-style: italic; }
+
+  /* ---------- Nav ---------- */
+  nav.top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(242, 236, 223, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 1.1rem var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .wordmark {
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .wordmark em { color: var(--accent); font-style: normal; }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .nav-links a {
+    position: relative;
+    padding: 0.25rem 0;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(4rem, 10vw, 8rem);
+    position: relative;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+  .hero-meta .center {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .hero-meta .left { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+  .hero-meta .right { font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); text-align: right; }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  @media (max-width: 880px) {
+    .hero-grid { grid-template-columns: 1fr; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 7vw, 6rem);
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+  .hero h1 em {
+    color: var(--accent);
+  }
+
+  .hero-bio {
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 38ch;
+  }
+  .hero-bio p + p { margin-top: 0.9rem; }
+
+  .portrait {
+    aspect-ratio: 3 / 4;
+    background:
+      radial-gradient(ellipse at 30% 30%, var(--paper-soft) 0%, var(--paper-deep) 70%);
+    border: 1px solid var(--rule-strong);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .portrait::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, transparent 60%, rgba(26,28,26,0.08) 100%),
+      repeating-linear-gradient(45deg, transparent 0, transparent 8px, rgba(26,28,26,0.02) 8px, rgba(26,28,26,0.02) 9px);
+  }
+  .portrait-mono {
+    font-family: var(--f-display);
+    font-size: 5rem;
+    color: var(--ink);
+    position: relative;
+    z-index: 1;
+    font-style: italic;
+  }
+  .portrait-caption {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    font-family: var(--f-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    z-index: 2;
+  }
+
+  /* ---------- Marquee / credentials strip ---------- */
+  .strip {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-soft);
+    overflow: hidden;
+    padding: 1rem 0;
+  }
+  .strip-inner {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    animation: marquee 45s linear infinite;
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .strip-inner span { display: inline-flex; align-items: center; gap: 3rem; }
+  .strip-inner span::after {
+    content: "◆";
+    color: var(--accent);
+    font-size: 0.6rem;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---------- Section chrome ---------- */
+  section {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+    position: relative;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3rem;
+    align-items: end;
+  }
+  @media (max-width: 720px) {
+    .section-head { grid-template-columns: 1fr; }
+  }
+  .section-head h2 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    letter-spacing: -0.03em;
+  }
+  .section-head h2 em {
+    color: var(--accent);
+  }
+  .section-head .kicker {
+    font-family: var(--f-display);
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 42ch;
+  }
+  .section-num {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  /* ---------- Perspectives (articles) ---------- */
+  .articles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 880px) {
+    .articles { grid-template-columns: 1fr; }
+  }
+  .article {
+    padding: 2.5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: background 0.25s ease;
+    cursor: pointer;
+    position: relative;
+  }
+  .article:nth-child(2n) { border-right: none; }
+  @media (max-width: 880px) {
+    .article { border-right: none; padding: 2rem 0; }
+  }
+  .article:hover { background: var(--paper-soft); }
+  .article:hover h3 { color: var(--accent); }
+
+  .article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .article-num {
+    font-family: var(--f-display);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .article-date {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .article h3 {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    line-height: 1.1;
+    transition: color 0.25s ease;
+  }
+  .article-dek {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .article-tag {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.25rem;
+  }
+
+  /* ---------- Pull quote ---------- */
+  .pullquote {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: clamp(4rem, 8vw, 7rem) var(--gutter);
+    text-align: center;
+    position: relative;
+  }
+  .pullquote::before,
+  .pullquote::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin: 0 auto 3rem;
+  }
+  .pullquote::after {
+    margin: 3rem auto 0;
+  }
+  .pullquote blockquote {
+    font-family: var(--f-display);
+    font-size: clamp(1.75rem, 3.8vw, 3rem);
+    font-style: italic;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .pullquote blockquote span { color: var(--accent); }
+
+  /* ---------- Advisory ---------- */
+  .advisory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  @media (max-width: 880px) {
+    .advisory-grid { grid-template-columns: 1fr; }
+  }
+  .pillar {
+    padding: 2rem;
+    background: var(--paper-soft);
+    border: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .pillar:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .pillar-num {
+    font-family: var(--f-display);
+    font-size: 2.5rem;
+    font-style: italic;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .pillar h3 {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  .pillar p {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .pillar-list {
+    list-style: none;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .pillar-list li {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .pillar-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ---------- Speaking ---------- */
+  .speaking {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .speaking { grid-template-columns: 1fr; }
+  }
+  .keynote-list {
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+  .keynote-list li {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: baseline;
+    transition: padding 0.3s ease;
+  }
+  .keynote-list li:hover { padding-left: 0.75rem; }
+  .keynote-list .kn-num {
+    font-family: var(--f-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .keynote-list .kn-title {
+    font-family: var(--f-display);
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+  .keynote-list .kn-dur {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  .speaking-aside {
+    padding: 2.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .speaking-aside::before {
+    content: "";
+    position: absolute;
+    top: -30%; right: -30%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.3;
+  }
+  .speaking-aside .label { color: var(--accent-soft); }
+  .speaking-aside h3 {
+    font-size: 1.8rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .speaking-aside p {
+    color: rgba(242, 236, 223, 0.78);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid var(--paper);
+    color: var(--paper);
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: background 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+    background: transparent;
+  }
+  .btn:hover { background: var(--paper); color: var(--ink); }
+  .btn::after { content: "→"; transition: transform 0.25s ease; }
+  .btn:hover::after { transform: translateX(3px); }
+
+  .btn-light {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-light:hover { background: var(--ink); color: var(--paper); }
+
+  .btn-accent {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--paper);
+  }
+  .btn-accent:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+
+  /* ---------- Mentorship ---------- */
+  .mentorship {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  @media (max-width: 880px) {
+    .mentorship { grid-template-columns: 1fr; }
+  }
+  .mentorship-copy h3 {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    margin-bottom: 1.25rem;
+  }
+  .mentorship-copy h3 em { color: var(--accent); }
+  .mentorship-copy p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-bottom: 1rem;
+    max-width: 52ch;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .stat {
+    padding: 1.5rem;
+    background: var(--paper-soft);
+    border-left: 2px solid var(--accent);
+  }
+  .stat-num {
+    font-family: var(--f-display);
+    font-size: 2.5rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- Newsletter ---------- */
+  .newsletter {
+    background: var(--ink);
+    color: var(--paper);
+    margin: 0;
+    max-width: none;
+    padding: clamp(4rem, 9vw, 7rem) var(--gutter);
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(184, 99, 31, 0.22) 0%, transparent 50%),
+      radial-gradient(circle at 10% 90%, rgba(184, 99, 31, 0.14) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .newsletter-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 880px) {
+    .newsletter-inner { grid-template-columns: 1fr; }
+  }
+  .newsletter h2 {
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .newsletter h2 em { color: var(--accent-soft); }
+  .newsletter p {
+    color: rgba(242, 236, 223, 0.72);
+    max-width: 44ch;
+  }
+  .news-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .news-field {
+    display: flex;
+    border: 1px solid rgba(242, 236, 223, 0.3);
+    background: rgba(242, 236, 223, 0.05);
+  }
+  .news-field input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--paper);
+    font-family: var(--f-body);
+    font-size: 0.95rem;
+  }
+  .news-field input::placeholder { color: rgba(242, 236, 223, 0.45); }
+  .news-field button {
+    padding: 1rem 1.75rem;
+    background: var(--accent);
+    color: var(--paper);
+    border: none;
+    cursor: pointer;
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+  }
+  .news-field button:hover { background: var(--accent-deep); }
+  .news-fine {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgba(242, 236, 223, 0.45);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 3rem var(--gutter);
+    border-top: 1px solid var(--rule);
+    background: var(--paper-deep);
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+  @media (max-width: 720px) {
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  .footer-col h4 {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col a { font-size: 0.9rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-colophon {
+    font-family: var(--f-display);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 34ch;
+  }
+  .footer-bottom {
+    max-width: var(--max);
+    margin: 3rem auto 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  @media (max-width: 720px) {
+    .footer-bottom { flex-direction: column; gap: 0.75rem; }
+  }
+
+  /* ---------- Entrance animations ---------- */
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .rise { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .d1 { animation-delay: 0.05s; }
+  .d2 { animation-delay: 0.15s; }
+  .d3 { animation-delay: 0.28s; }
+  .d4 { animation-delay: 0.42s; }
+  .d5 { animation-delay: 0.55s; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top">
+  <div class="nav-inner">
+    <a href="#top" class="wordmark">Audrey <em>Braconi</em></a>
+    <div class="nav-links">
+      <a href="#perspectives">Perspectives</a>
+      <a href="#advisory">Advisory</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#newsletter">Subscribe</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-meta">
+    <div class="left rise d1">Volume I · Issue 01</div>
+    <div class="center rise d2">Munich · Europe</div>
+    <div class="right rise d3">Est. MMXXVI</div>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <div class="label label-rule rise d1" style="margin-bottom: 2rem;">A Journal of Technology, Trust & Leadership</div>
+      <h1 class="rise d2">
+        Building secure, <em>AI-ready</em> enterprises<br>
+        from a <em>European</em> operator's seat.
+      </h1>
+    </div>
+    <div class="rise d4">
+      <div class="portrait">
+        <img src="audrey-portrait.png" alt="Audrey Braconi" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%;" />
+        <div class="portrait-caption">Audrey Braconi · Munich</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-grid rise d5" style="margin-top: 4rem;">
+    <div class="hero-bio">
+      <p>Global technology executive with two decades across regulated industries — travel, cargo, catering, banking and issuing fintech, pharma, and global systems integration — where the stakes of getting IT wrong are counted in trust, lives, and market access.</p>
+      <p>I write here about the things boards and operators genuinely need to talk about: cybersecurity as strategy, AI governance that ships, and what it actually takes to build tech organizations in Europe.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start;">
+      <a href="#advisory" class="btn btn-light">Advisory Intake</a>
+      <a href="#newsletter" class="btn btn-light">Subscribe</a>
+    </div>
+  </div>
+</header>
+
+<!-- Credentials marquee -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>MSD Deutschland</span><span>Merck Group</span><span>Mindtree</span><span>Amadeus</span><span>Professional Network</span><span>Founder Institute</span>
+    <span>MSD Deutschland</span><span>Merck Group</span><span>Mindtree</span><span>Amadeus</span><span>Professional Network</span><span>Founder Institute</span>
+  </div>
+</div>
+
+<!-- PERSPECTIVES -->
+<section id="perspectives">
+  <div class="section-head">
+    <div>
+      <span class="section-num">§ 01 — Writing</span>
+      <h2>Perspectives &<br><em>Essays</em></h2>
+    </div>
+    <p class="kicker">Long-form thinking on the operating realities of modern IT: cybersecurity, AI governance, digital transformation in regulated industries, and the quiet art of leading technical organizations. New essays monthly.</p>
+  </div>
+
+  <div class="articles">
+    <article class="article reveal">
+      <div class="article-meta">
+        <span class="article-num">№ 01</span>
+        <span class="article-date">Apr · 2026</span>
+      </div>
+      <h3>Tokens: The Hidden Lever Behind AI in Business</h3>
+      <p class="article-dek">"What exactly is a token... and why does it matter?" A Saturday morning conversation about understanding the economic mechanics of AI — and how they shape what's possible in your organization.</p>
+      <span class="article-tag">AI Economics · Saturday Morning Espresso</span>
+    </article>
+
+    <article class="article reveal">
+      <div class="article-meta">
+        <span class="article-num">№ 02</span>
+        <span class="article-date">Mar · 2026</span>
+      </div>
+      <h3>AI Is Not a Solution. It's a Different Way of Working.</h3>
+      <p class="article-dek">Reflections on bringing AI into the business world. Why the companies getting this right have stopped thinking about AI as technology to deploy — and started thinking about it as process to evolve.</p>
+      <span class="article-tag">AI Strategy · Saturday Morning Espresso</span>
+    </article>
+
+    <article class="article reveal">
+      <div class="article-meta">
+        <span class="article-num">№ 03</span>
+        <span class="article-date">Feb · 2026</span>
+      </div>
+      <h3>From Shadow AI to Fluency: A Saturday Morning Reflection</h3>
+      <p class="article-dek">The path from organizations experimenting with AI in corners and cubicles to building genuine organizational fluency. What changes when you stop hiding it and start governing it properly.</p>
+      <span class="article-tag">AI Governance · Saturday Morning Espresso</span>
+    </article>
+
+    <article class="article reveal">
+      <div class="article-meta">
+        <span class="article-num">№ 04</span>
+        <span class="article-date">Jan · 2026</span>
+      </div>
+      <h3>The Day I Realized I Was Building AI Wrong</h3>
+      <p class="article-dek">A Saturday morning realization about the gap between AI projects that ship and AI projects that stick. What we get wrong when we optimize for deployment instead of adoption.</p>
+      <span class="article-tag">AI Implementation · Saturday Morning Espresso</span>
+    </article>
+
+    <article class="article reveal">
+      <div class="article-meta">
+        <span class="article-num">№ 05</span>
+        <span class="article-date">Dec · 2025</span>
+      </div>
+      <h3>Leaning In, Leading Out: Notes From Twenty Years in Global Tech</h3>
+      <p class="article-dek">Not a mentorship piece. A structural read on why the women-in-tech pipeline is still broken at the senior level — and the three shifts that quietly change it.</p>
+      <span class="article-tag">Leadership · Essay</span>
+    </article>
+
+    <article class="article reveal">
+      <div class="article-meta">
+        <span class="article-num">№ 06</span>
+        <span class="article-date">Nov · 2025</span>
+      </div>
+      <h3>The Operator's Case Against "Digital Transformation"</h3>
+      <p class="article-dek">The phrase has lost its meaning. What remains is the actual work — and why the companies winning at it have stopped calling it transformation entirely.</p>
+      <span class="article-tag">Digital · Strategy</span>
+    </article>
+  </div>
+
+  <div style="margin-top: 3rem; text-align: center;">
+    <a href="#" class="btn btn-light">View Archive</a>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<div class="pullquote reveal">
+  <blockquote>
+    "Trust is built in the unglamorous layer. The governance you never need to invoke is <span>the strategy that quietly wins.</span>"
+  </blockquote>
+</div>
+
+<!-- ADVISORY -->
+<section id="advisory" style="background: var(--paper-deep); max-width: none;">
+  <div style="max-width: var(--max); margin: 0 auto;">
+    <div class="section-head">
+      <div>
+        <span class="section-num">§ 02 — Advisory</span>
+        <h2>Board-Ready <em>Advisory</em></h2>
+      </div>
+      <p class="kicker">Selective advisory work for boards, investors, and executive teams navigating technology decisions in regulated or high-stakes environments. I work with a limited number of engagements per year.</p>
+    </div>
+
+    <div class="advisory-grid">
+      <div class="pillar reveal">
+        <span class="pillar-num">01</span>
+        <h3>Cybersecurity & Board Reporting</h3>
+        <p>Translating cyber risk from the SOC floor to the boardroom. Frameworks, scorecards, and the uncomfortable questions that should be asked.</p>
+        <ul class="pillar-list">
+          <li>NIS2 readiness</li>
+          <li>Board cyber literacy</li>
+          <li>Incident tabletop design</li>
+        </ul>
+      </div>
+
+      <div class="pillar reveal">
+        <span class="pillar-num">02</span>
+        <h3>AI Governance & EU AI Act</h3>
+        <p>Pragmatic AI governance that survives contact with engineering teams, procurement, and regulators — without collapsing into theater.</p>
+        <ul class="pillar-list">
+          <li>AI risk taxonomy</li>
+          <li>EU AI Act alignment</li>
+          <li>Procurement & vendor review</li>
+        </ul>
+      </div>
+
+      <div class="pillar reveal">
+        <span class="pillar-num">03</span>
+        <h3>IT Operating Model Design</h3>
+        <p>For PE portfolios, regulated enterprises, and scale-ups crossing €100M. What the org chart hides, and what to rebuild first.</p>
+        <ul class="pillar-list">
+          <li>Target operating model</li>
+          <li>Platform vs. product debates</li>
+          <li>CIO / CTO leadership coaching</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+      <a href="#newsletter" class="btn btn-accent">Request an Intake Call</a>
+      <a href="#" class="btn btn-light">Download Advisory Brief (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking">
+  <div class="section-head">
+    <div>
+      <span class="section-num">§ 03 — Speaking</span>
+      <h2>Keynotes &<br><em>Conversations</em></h2>
+    </div>
+    <p class="kicker">Available for keynotes, panels, and closed-door executive sessions across Europe and remotely. Topics are substantive, rehearsed, and built for audiences that don't want another generic tech talk.</p>
+  </div>
+
+  <div class="speaking">
+    <ul class="keynote-list">
+      <li class="reveal">
+        <span class="kn-num">KN·01</span>
+        <div>
+          <div class="kn-title">The Regulated CIO: Leading Under Compliance Pressure</div>
+        </div>
+        <span class="kn-dur">45 min · Keynote</span>
+      </li>
+      <li class="reveal">
+        <span class="kn-num">KN·02</span>
+        <div>
+          <div class="kn-title">Cybersecurity for Boards: From Risk Register to Strategic Asset</div>
+        </div>
+        <span class="kn-dur">30 min · Board</span>
+      </li>
+      <li class="reveal">
+        <span class="kn-num">KN·03</span>
+        <div>
+          <div class="kn-title">Governing AI in Regulated Industries — Without Killing It</div>
+        </div>
+        <span class="kn-dur">40 min · Workshop</span>
+      </li>
+      <li class="reveal">
+        <span class="kn-num">KN·04</span>
+        <div>
+          <div class="kn-title">Women at the Top of Tech: Structural Lessons from the Trenches</div>
+        </div>
+        <span class="kn-dur">35 min · Fireside</span>
+      </li>
+      <li class="reveal">
+        <span class="kn-num">KN·05</span>
+        <div>
+          <div class="kn-title">The Quiet Case for European Tech Leadership</div>
+        </div>
+        <span class="kn-dur">45 min · Keynote</span>
+      </li>
+    </ul>
+
+    <aside class="speaking-aside reveal">
+      <span class="label">Booking</span>
+      <h3>Available Q3 · Q4 2026</h3>
+      <p>Fees vary by format and audience; reduced or waived for academic, non-profit, and women-in-tech programs. Tell me about your event and I'll respond within 72 hours.</p>
+      <a href="#newsletter" class="btn">Enquire About a Talk</a>
+    </aside>
+  </div>
+</section>
+
+<!-- MENTORSHIP -->
+<section id="mentorship" style="background: var(--paper-soft); max-width: none;">
+  <div style="max-width: var(--max); margin: 0 auto;">
+    <div class="section-head">
+      <div>
+        <span class="section-num">§ 04 — Mentorship</span>
+        <h2>For the Next<br><em>Generation</em></h2>
+      </div>
+      <p class="kicker">A small number of mentorship seats reserved each year — with a strong bias toward women moving into senior technology leadership, particularly in Europe.</p>
+    </div>
+
+    <div class="mentorship">
+      <div class="mentorship-copy reveal">
+        <h3>The pipeline isn't broken. <em>The rung above it is.</em></h3>
+        <p>Most mentorship programs front-load support at entry level, then disappear at precisely the moment it starts to matter — the jump from senior manager to director, from director to C-suite. That's where I focus.</p>
+        <p>Engagements are structured (six months, six sessions), specific (we pick one career decision to move on), and reciprocal. I've been a mentor through the Professional Network and informally for more than a decade. I'm selective because I take it seriously.</p>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <a href="#newsletter" class="btn btn-light">Apply for a Seat</a>
+        </div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat">
+          <div class="stat-num">20+</div>
+          <div class="stat-label">Years in Global Tech</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">17</div>
+          <div class="stat-label">LinkedIn Recommendations</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Month Engagement</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Seats per Year</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <div class="reveal">
+      <span class="label" style="color: var(--accent-soft);">§ 05 — Subscribe</span>
+      <h2 style="margin-top: 1rem;">The <em>Saturday Morning</em><br><em>Espresso</em></h2>
+      <p>One thoughtful essay on technology, leadership, or governance — served fresh each month. No recycled LinkedIn posts, no sponsored content, no growth tactics. Written with coffee in hand, read by boards, operators, and a surprising number of regulators who appreciate substance.</p>
+    </div>
+
+    <div class="news-form reveal">
+      <form class="news-field" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.nextElementSibling.textContent='Thank you — a confirmation is on its way.';">
+        <input type="email" placeholder="your@email.com" required aria-label="Email address" />
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="news-fine">No spam, ever. One email per month. Unsubscribe in one click.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="wordmark" style="margin-bottom: 1rem;">Audrey <em>Braconi</em></div>
+      <p class="footer-colophon">Home to the Saturday Morning Espresso — thoughtful essays on technology, leadership, and trust — written and edited from Munich, Germany.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="#perspectives">Perspectives</a></li>
+        <li><a href="#advisory">Advisory</a></li>
+        <li><a href="#speaking">Speaking</a></li>
+        <li><a href="#mentorship">Mentorship</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Elsewhere</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/audreybraconi/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#">X / Twitter</a></li>
+        <li><a href="#">Substack Mirror</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:hello@audreybraconi.com">Advisory Intake</a></li>
+        <li><a href="mailto:speaking@audreybraconi.com">Speaking Enquiries</a></li>
+        <li><a href="mailto:press@audreybraconi.com">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© MMXXVI Audrey Braconi · All rights reserved</span>
+    <span>Set in Fraunces & Instrument Sans</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
